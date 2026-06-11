@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brainrot Value List</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a1a;
+    --card: #12122a;
+    --border: #2a2a5a;
+    --purple: #7c3aed;
+    --pink: #ec4899;
+    --cyan: #06b6d4;
+    --gold: #fbbf24;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 20%, rgba(124,58,237,0.15) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(236,72,153,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(6,182,212,0.08) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; position: relative; z-index: 1; }
+
+  /* HEADER */
+  header {
+    text-align: center;
+    padding: 40px 16px 30px;
+    position: relative;
+  }
+
+  .logo-emoji {
+    font-size: 64px;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 0 20px rgba(124,58,237,0.8));
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(-3deg); }
+    50% { transform: translateY(-12px) rotate(3deg); }
+  }
+
+  h1 {
+    font-family: 'Bangers', cursive;
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    letter-spacing: 4px;
+    line-height: 1;
+    margin-top: 8px;
+    background: linear-gradient(135deg, #7c3aed, #ec4899, #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(124,58,237,0.5));
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-top: 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 999px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 12px;
+    box-shadow: 0 0 20px rgba(124,58,237,0.5);
+  }
+
+  /* SEARCH & FILTERS */
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 24px 0;
+    align-items: center;
+  }
+
+  .search-wrap {
+    flex: 1;
+    min-width: 200px;
+    position: relative;
+  }
+
+  .search-wrap::before {
+    content: '🔍';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    pointer-events: none;
+  }
+
+  input[type="text"] {
+    width: 100%;
+    background: var(--card);
+    border: 2px solid var(--border);
+    color: var(--text);
+    padding: 12px 16px 12px 42px;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  input[type="text"]:focus { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(124,58,237,0.2); }
+  input[type="text"]::placeholder { color: var(--muted); }
+
+  .filter-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+
+  .filter-btn {
+    background: var(--card);
+    border: 2px solid var(--border);
+    color: var(--muted);
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 900;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+  }
+
+  .filter-btn:hover { border-color: var(--purple); color: var(--text); }
+  .filter-btn.active { background: linear-gradient(135deg, var(--purple), var(--pink)); border-color: transparent; color: white; box-shadow: 0 4px 15px rgba(124,58,237,0.4); }
+
+  /* TIER SECTIONS */
+  .tier-section { margin-bottom: 32px; }
+
+  .tier-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .tier-badge {
+    font-family: 'Bangers', cursive;
+    font-size: 1.4rem;
+    letter-spacing: 2px;
+    padding: 6px 20px;
+    border-radius: 8px;
+    min-width: 80px;
+    text-align: center;
+  }
+
+  .tier-line { flex: 1; height: 2px; border-radius: 2px; }
+  .tier-count { font-size: 0.8rem; font-weight: 900; color: var(--muted); letter-spacing: 1px; }
+
+  /* Tier colors */
+  .tier-godly .tier-badge { background: linear-gradient(135deg, #ff0080, #ff8c00); color: white; box-shadow: 0 0 20px rgba(255,0,128,0.5); }
+  .tier-godly .tier-line { background: linear-gradient(90deg, #ff0080, transparent); }
+
+  .tier-legendary .tier-badge { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #1a1a00; box-shadow: 0 0 20px rgba(251,191,36,0.5); }
+  .tier-legendary .tier-line { background: linear-gradient(90deg, #fbbf24, transparent); }
+
+  .tier-epic .tier-badge { background: linear-gradient(135deg, #7c3aed, #a855f7); color: white; box-shadow: 0 0 20px rgba(124,58,237,0.5); }
+  .tier-epic .tier-line { background: linear-gradient(90deg, #7c3aed, transparent); }
+
+  .tier-rare .tier-badge { background: linear-gradient(135deg, #06b6d4, #0ea5e9); color: white; box-shadow: 0 0 20px rgba(6,182,212,0.4); }
+  .tier-rare .tier-line { background: linear-gradient(90deg, #06b6d4, transparent); }
+
+  .tier-uncommon .tier-badge { background: linear-gradient(135deg, #22c55e, #16a34a); color: white; box-shadow: 0 0 20px rgba(34,197,94,0.4); }
+  .tier-uncommon .tier-line { background: linear-gradient(90deg, #22c55e, transparent); }
+
+  .tier-common .tier-badge { background: linear-gradient(135deg, #64748b, #475569); color: white; }
+  .tier-common .tier-line { background: linear-gradient(90deg, #64748b, transparent); }
+
+  /* CARDS GRID */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.25s;
+    border-radius: 14px;
+  }
+
+  .card:hover { transform: translateY(-4px); border-color: var(--purple); }
+  .card:hover::before { opacity: 1; }
+
+  .tier-godly .card:hover { border-color: #ff0080; box-shadow: 0 8px 30px rgba(255,0,128,0.3); }
+  .tier-legendary .card:hover { border-color: #fbbf24; box-shadow: 0 8px 30px rgba(251,191,36,0.3); }
+  .tier-epic .card:hover { border-color: #a855f7; box-shadow: 0 8px 30px rgba(168,85,247,0.3); }
+  .tier-rare .card:hover { border-color: #06b6d4; box-shadow: 0 8px 30px rgba(6,182,212,0.3); }
+  .tier-uncommon .card:hover { border-color: #22c55e; box-shadow: 0 8px 30px rgba(34,197,94,0.3); }
+
+  .card-emoji {
+    font-size: 2.8rem;
+    display: block;
+    margin-bottom: 8px;
+    transition: transform 0.25s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card:hover .card-emoji { transform: scale(1.2) rotate(5deg); }
+
+  .card-name {
+    font-weight: 900;
+    font-size: 0.8rem;
+    color: var(--text);
+    margin-bottom: 8px;
+    line-height: 1.2;
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-value {
+    font-family: 'Bangers', cursive;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .tier-godly .card-value { color: #ff0080; text-shadow: 0 0 10px rgba(255,0,128,0.5); }
+  .tier-legendary .card-value { color: #fbbf24; text-shadow: 0 0 10px rgba(251,191,36,0.5); }
+  .tier-epic .card-value { color: #a855f7; text-shadow: 0 0 10px rgba(168,85,247,0.5); }
+  .tier-rare .card-value { color: #06b6d4; }
+  .tier-uncommon .card-value { color: #22c55e; }
+  .tier-common .card-value { color: var(--muted); }
+
+  .card-trend {
+    font-size: 0.7rem;
+    font-weight: 900;
+    margin-top: 4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .trend-up { color: var(--green); }
+  .trend-down { color: var(--red); }
+  .trend-stable { color: var(--muted); }
+
+  /* SHIMMER for godly */
+  .tier-godly .card {
+    background: linear-gradient(135deg, #12122a, #1a0a2e);
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 40px 16px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 40px;
+    color: var(--muted);
+    font-size: 1.2rem;
+    font-weight: 900;
+    display: none;
+  }
+
+  /* Scroll to top */
+  .scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: linear-gradient(135deg, var(--purple), var(--pink));
+    border: none;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.5);
+    transition: transform 0.2s;
+    z-index: 100;
+  }
+  .scroll-top:hover { transform: scale(1.1); }
+
+  @media (max-width: 480px) {
+    .cards-grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <span class="logo-emoji">🧠</span>
+    <h1>BRAINROT VALUES</h1>
+    <p class="subtitle">Steal a Brainrot · Value List</p>
+    <span class="badge">✨ Updated 2026</span>
+  </header>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="Recherche un brainrot..." oninput="filterCards()">
+    </div>
+    <div class="filter-btns">
+      <button class="filter-btn active" onclick="filterTier('all', this)">Tous</button>
+      <button class="filter-btn" onclick="filterTier('godly', this)">🔥 Godly</button>
+      <button class="filter-btn" onclick="filterTier('legendary', this)">⭐ Leg.</button>
+      <button class="filter-btn" onclick="filterTier('epic', this)">💜 Epic</button>
+      <button class="filter-btn" onclick="filterTier('rare', this)">💎 Rare</button>
+      <button class="filter-btn" onclick="filterTier('common', this)">⚪ Common</button>
+    </div>
+  </div>
+
+  <div id="valueList"></div>
+  <div class="no-results" id="noResults">😵 Aucun brainrot trouvé...</div>
+</div>
+
+<button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<footer>
+  🧠 Brainrot Value List · Pas affilié à Roblox · Valeurs indicatives
+</footer>
+
+<script>
+const data = {
+  godly: {
+    label: "🔥 GODLY",
+    items: [
+      { name: "Tralalero Tralala", emoji: "🦈", value: "∞", trend: "up" },
+      { name: "Bombardiro Crocodilo", emoji: "🐊", value: "999K+", trend: "up" },
+      { name: "Brrr Brrr Patapim", emoji: "🐘", value: "800K", trend: "up" },
+      { name: "Cappuccino Assassino", emoji: "☕", value: "750K", trend: "stable" },
+      { name: "Tung Tung Sahur", emoji: "🥁", value: "700K", trend: "up" },
+    ]
+  },
+  legendary: {
+    label: "⭐ LEGENDARY",
+    items: [
+      { name: "Lirili Larila", emoji: "🐘", value: "500K", trend: "up" },
+      { name: "Frigo Camelo", emoji: "🐪", value: "450K", trend: "stable" },
+      { name: "Glorbo Fruttodrillo", emoji: "🦎", value: "400K", trend: "down" },
+      { name: "Bobritto Bandito", emoji: "🦫", value: "380K", trend: "up" },
+      { name: "Trippi Troppi", emoji: "🐸", value: "350K", trend: "stable" },
+      { name: "Giraffa Celeste", emoji: "🦒", value: "320K", trend: "up" },
+    ]
+  },
+  epic: {
+    label: "💜 EPIC",
+    items: [
+      { name: "Crocodilo Piccolo", emoji: "🐊", value: "200K", trend: "stable" },
+      { name: "Pinguino Atomico", emoji: "🐧", value: "180K", trend: "up" },
+      { name: "Burbaloni Lulli", emoji: "🫧", value: "160K", trend: "down" },
+      { name: "Tortellino Furtivo", emoji: "🍝", value: "150K", trend: "stable" },
+      { name: "Bananito Caliente", emoji: "🍌", value: "140K", trend: "up" },
+      { name: "Cactus Danzante", emoji: "🌵", value: "130K", trend: "stable" },
+      { name: "Vulcano Pepperoni", emoji: "🌋", value: "120K", trend: "down" },
+    ]
+  },
+  rare: {
+    label: "💎 RARE",
+    items: [
+      { name: "Fragolino Misterioso", emoji: "🍓", value: "80K", trend: "stable" },
+      { name: "Lumaca Spaziale", emoji: "🐌", value: "70K", trend: "up" },
+      { name: "Fungo Esplosivo", emoji: "🍄", value: "65K", trend: "down" },
+      { name: "Stella Furiosa", emoji: "⭐", value: "60K", trend: "stable" },
+      { name: "Koala Drammatico", emoji: "🐨", value: "55K", trend: "up" },
+      { name: "Granchio Volante", emoji: "🦀", value: "50K", trend: "stable" },
+    ]
+  },
+  uncommon: {
+    label: "🟢 UNCOMMON",
+    items: [
+      { name: "Pollo Ribelle", emoji: "🐔", value: "25K", trend: "stable" },
+      { name: "Banana Ninja", emoji: "🍌", value: "20K", trend: "down" },
+      { name: "Papera Cosmica", emoji: "🦆", value: "18K", trend: "stable" },
+      { name: "Riccio Elettrico", emoji: "🦔", value: "15K", trend: "up" },
+      { name: "Coccinella Balistica", emoji: "🐞", value: "12K", trend: "stable" },
+    ]
+  },
+  common: {
+    label: "⚪ COMMON",
+    items: [
+      { name: "Tartaruga Normale", emoji: "🐢", value: "5K", trend: "stable" },
+      { name: "Topo Generico", emoji: "🐭", value: "3K", trend: "down" },
+      { name: "Rana Qualunque", emoji: "🐸", value: "2K", trend: "stable" },
+      { name: "Pesce Ordinario", emoji: "🐟", value: "1K", trend: "down" },
+      { name: "Lumaca Base", emoji: "🐌", value: "500", trend: "stable" },
+    ]
+  }
+};
+
+let currentTier = 'all';
+
+function trendIcon(t) {
+  if (t === 'up') return '<span class="card-trend trend-up">▲ En hausse</span>';
+  if (t === 'down') return '<span class="card-trend trend-down">▼ En baisse</span>';
+  return '<span class="card-trend trend-stable">— Stable</span>';
+}
+
+function buildList(filterText = '') {
+  const list = document.getElementById('valueList');
+  list.innerHTML = '';
+  let totalVisible = 0;
+
+  for (const [tier, section] of Object.entries(data)) {
+    if (currentTier !== 'all' && currentTier !== tier) continue;
+
+    const items = section.items.filter(item =>
+      item.name.toLowerCase().includes(filterText.toLowerCase())
+    );
+
+    if (items.length === 0) continue;
+    totalVisible += items.length;
+
+    const sec = document.createElement('div');
+    sec.className = `tier-section tier-${tier}`;
+
+    sec.innerHTML = `
+      <div class="tier-header">
+        <span class="tier-badge">${section.label}</span>
+        <div class="tier-line"></div>
+        <span class="tier-count">${items.length} brainrots</span>
+      </div>
+      <div class="cards-grid">
+        ${items.map(item => `
+          <div class="card">
+            <span class="card-emoji">${item.emoji}</span>
+            <div class="card-name">${item.name}</div>
+            <div class="card-value">${item.value}</div>
+            ${trendIcon(item.trend)}
+          </div>
+        `).join('')}
+      </div>
+    `;
+    list.appendChild(sec);
+  }
+
+  document.getElementById('noResults').style.display = totalVisible === 0 ? 'block' : 'none';
+}
+
+function filterCards() {
+  buildList(document.getElementById('searchInput').value);
+}
+
+function filterTier(tier, btn) {
+  currentTier = tier;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  buildList(document.getElementById('searchInput').value);
+}
+
+buildList();
+</script>
+</body>
+</html>
